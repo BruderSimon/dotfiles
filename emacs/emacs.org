@@ -508,7 +508,8 @@ terms.
 	 ("C-c p a" . powerthesaurus-lookup-antonyms-dwim))
   )
 #+end_src
-* Auctex
+* LaTeX
+** AucTeX
 The package to use LaTeX in emacs. AucTeX is basically the best LaTeX editor.
 
 #+begin_src emacs-lisp
@@ -525,6 +526,11 @@ The package to use LaTeX in emacs. AucTeX is basically the best LaTeX editor.
   (LaTeX-math-mode . company-mode))
 #+end_src
 
+** CDLaTex
+#+begin_src emacs-lisp
+(use-package cdlatex
+  :ensure t)
+#+end_src
 * Org-mode
 Here are org-mode related settings
 
