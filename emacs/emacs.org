@@ -219,6 +219,7 @@ These are common text snippets that I use and I want to have shotcuts to them
 ** custom key-shortcuts
 #+begin_src emacs-lisp
 (global-set-key (kbd "M-# M-1") #'my/latex-org-export)
+(global-set-key (kbd "M-# M-2") #' my/org-math-header)
 
 (global-set-key (kbd "C-c <up>") #'windmove-up)
 (global-set-key (kbd "C-c <left>") #'windmove-left)
@@ -630,7 +631,12 @@ have to kill the selection again.
   :bind (:map org-mode-map
               ("C-M-y" . org-rich-yank)))
 #+end_src
-
+** Math notes template
+A template for taking lecture notes or doing homework with a lot of equations. It loads a custom template file.
+#+begin_src emacs-lisp
+(add-to-list 'load-path (expand-file-name "~/.config/emacs/lisp"))
+(require 'math-notes-template)
+#+end_src
 * Magit
 #+begin_src emacs-lisp
 ;; Magit
