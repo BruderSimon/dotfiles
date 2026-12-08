@@ -9,7 +9,7 @@
 (defconst my/org-math-preamble
   "#+LANGUAGE: en
 #+OPTIONS: toc:t num:t ^:{} H:4 broken-links:mark
-#+STARTUP: latexpreview entitiespretty
+# #+STARTUP: latexpreview entitiespretty
 #+LATEX_CLASS: article
 #+LATEX_CLASS_OPTIONS: [11pt,a4paper]
 #+LATEX_HEADER: \\usepackage[margin=2.5cm]{geometry}
@@ -17,7 +17,7 @@
 #+LATEX_HEADER: \\usepackage{physics}
 #+LATEX_HEADER: \\usepackage{siunitx}
 #+LATEX_HEADER: \\usepackage{tikz}
-#+LATEX_HEADER: \\usepackage[hidelinks]{hyperref}
+#+LATEX_HEADER: \\hypersetup{hidelinks}
 #+LATEX_HEADER: \\usepackage[capitalise,noabbrev]{cleveref}
 #+LATEX_HEADER: \\theoremstyle{plain}
 #+LATEX_HEADER: \\newtheorem{theorem}{Theorem}[section]

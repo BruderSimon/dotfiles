@@ -529,7 +529,10 @@ The package to use LaTeX in emacs. AucTeX is basically the best LaTeX editor.
 ** CDLaTex
 #+begin_src emacs-lisp
 (use-package cdlatex
-  :ensure t)
+  :ensure t
+  :hook
+  (org-mode . org-cdlatex-mode)
+  (LaTeX-mode . turn-on-cdlatex))
 #+end_src
 * Org-mode
 Here are org-mode related settings
