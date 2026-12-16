@@ -1,2 +1,24 @@
+[bar]
+order = ["default"]
+
 [bar.default]
 position = "top"
+thickness = 28
+
+auto_hide = false
+auto_hide_delay_ms = 500
+smart_auto_hide = false
+auto_hide_reserve_space = false
+reserve_space = true
+
+start  = ["launcher", "wallpaper", "workspaces"]
+center = ["clock"]
+end    = ["privacy", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+
+[widget.battery]
+type = "battery"
+device = "auto"
+
+[widget.network]
+show_label = false
+vpn_status = "replace"

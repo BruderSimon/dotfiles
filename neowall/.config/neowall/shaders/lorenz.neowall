@@ -1,0 +1,10 @@
+shader lorenz.glsl
+
+bufferA {
+  ch0 self
+  format rgba32f
+}
+
+image {
+  ch0 bufferA
+}
