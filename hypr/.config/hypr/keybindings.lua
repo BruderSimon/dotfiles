@@ -21,6 +21,26 @@ hl.bind(mainMod .. " + L", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + P", hl.dsp.window.pin())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
+hl.bind(mainMod .. "+ O", function()
+    local mon = hl.get_active_monitor()
+    if not mon then return end
+
+    local w, h   = 800, 600   -- window size
+    local margin = 20         -- gap from the screen edges
+
+    -- monitor size in logical pixels (accounts for HiDPI scaling)
+    local mw = mon.width  / mon.scale
+    local mh = mon.height / mon.scale
+
+    local x = mon.x + mw - w - margin
+    local y = mon.y + mh - h - margin
+
+    hl.dispatch(hl.dsp.window.float({ action = "set" }))
+    hl.dispatch(hl.dsp.window.resize({ x = w, y = h }))
+    hl.dispatch(hl.dsp.window.move({ x = x, y = y }))
+    hl.dispatch(hl.dsp.window.pin({ action = "set" }))
+end, { description = "Pin window to bottom-right corner" })
+
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))

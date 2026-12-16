@@ -66,7 +66,7 @@ differ on each computer.
 ;;(setq local-ditaa-path "")
 ;;(setq local-ditaa-eps-path  "")
 (setq local-langtool-path "")
-(setq local-org-roam-db-path "")
+(setq local-org-roam-db-path "~/org-roam/")
 #+end_src
 
 * Appearance
@@ -266,7 +266,8 @@ around. So lets see if I can ditch one for dired/dirvish.
 (use-package nerd-icons); icons for dirvish, needs a Nerd Font
 
 (use-package dirvish
-  :init (dirvish-override-dired-mode)   ; every dired buffer becomes dirvish
+  :init (dirvish-override-dired-mode)   ;; every dired buffer becomes dirvish
+  :pin melpa
   :custom
   (dired-listing-switches "--almost-all --human-readable -l --group-directories-first")
   (dirvish-attributes '(nerd-icons file-size file-time subtree-state vc-state collapse))

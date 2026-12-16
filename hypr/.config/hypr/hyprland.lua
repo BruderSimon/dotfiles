@@ -9,7 +9,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
+    scale    = "1",
 })
 
 -------------------
@@ -20,6 +20,7 @@ hl.monitor({
 hl.on("hyprland.start", function()
 	  hl.exec_cmd("noctalia")
 	  hl.exec_cmd("systemctl --user start emacs")
+	  hl.exec_cmd("fcitx5 -d")
 end)
 
 -------------------------------
@@ -29,6 +30,10 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+
+hl.env("XMODIFIERS", "@im=fcitx")
+hl.env("QT_IM_MODULE", "fcitx")
+-- hl.env("GTK_IM_MODULE", "fcitx")
 
 -----------------------
 ----- PERMISSIONS -----
@@ -173,7 +178,7 @@ hl.config({
 hl.config({
     input = {
         kb_layout  = "us",
-        kb_variant = "",
+        kb_variant = "intl",
         kb_model   = "",
         kb_options = "",
         kb_rules   = "",
@@ -183,7 +188,7 @@ hl.config({
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
         touchpad = {
-            natural_scroll = false,
+            natural_scroll = true,
         },
     },
 })

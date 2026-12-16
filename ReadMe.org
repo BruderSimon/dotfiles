@@ -1,0 +1,8 @@
+* Dotfiles
+Managed with GNU stow.
+
+To create the symlinks run
+#+begin_src bash
+cd ~/dotfiles/
+stow */
+#+end_src
