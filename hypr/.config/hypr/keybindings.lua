@@ -25,7 +25,7 @@ hl.bind(mainMod .. "+ O", function()
     local mon = hl.get_active_monitor()
     if not mon then return end
 
-    local w, h   = 800, 600   -- window size
+    local w, h   = 600, 350   -- window size
     local margin = 20         -- gap from the screen edges
 
     -- monitor size in logical pixels (accounts for HiDPI scaling)

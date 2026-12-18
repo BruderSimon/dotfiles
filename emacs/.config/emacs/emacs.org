@@ -521,19 +521,54 @@ The package to use LaTeX in emacs. AucTeX is basically the best LaTeX editor.
   (TeX-PDF-mode t)
   (TeX-parse-self t) ; Enable parse on load.
   (TeX-auto-save t) ; Enable parse on save.
+  (TeX-source-correlate-mode t) ; Use C-c C-v in source to jump to PDF postion
+  (TeX-view-program-selection '((output-pdf "PDF Tools")))
+  (TeX-source-correlate-start-server t)       ; needed for SyncTeX with pdf-tools
   :hook
   (LaTeX-mode . turn-on-prettify-symbols-mode)
   (LaTeX-mode . LaTeX-math-mode)
-  (LaTeX-math-mode . company-mode))
+  (LaTeX-mode . company-mode)
+  (LaTeX-mode . (lambda () (setq TeX-command-default "LatexMk")))
+  (TeX-after-compilation-finished-functions . TeX-revert-document-buffer))
 #+end_src
 
+** latexmk
+#+begin_src emacs-lisp
+;; latexmk in AUCTeX
+(use-package auctex-latexmk
+  :ensure t
+  :after tex
+  :custom
+  (auctex-latexmk-inherit-TeX-PDF-mode t)
+  :config
+  (auctex-latexmk-setup))
+#+end_src
 ** CDLaTex
 #+begin_src emacs-lisp
 (use-package cdlatex
   :ensure t
   :hook
   (org-mode . org-cdlatex-mode)
-  (LaTeX-mode . turn-on-cdlatex))
+  ;(LaTeX-mode . turn-on-cdlatex)
+  )
+#+end_src
+* PDF
+pdf-tools instead of docview.
+#+begin_src emacs-lisp
+(use-package pdf-tools
+  :ensure t
+  :mode ("\\.pdf\\'" . pdf-view-mode)
+  :custom
+  (pdf-view-display-size 'fit-page)          ; or 'fit-width
+  (pdf-view-resize-factor 1.1)               ; zoom step per +/-
+  (pdf-view-use-scaling t)                   ; sharper rendering on HiDPI screens
+  (pdf-view-continuous t)                    ; scroll across page boundaries
+  (pdf-view-midnight-colors '("#DCD7BA" . "#1F1F28"))  ; dark mode colors
+  :hook
+  (pdf-view-mode . pdf-view-midnight-minor-mode)   ; dark mode in the PDF (remove if you prefer white)
+  (pdf-view-mode . (lambda () (display-line-numbers-mode -1)))
+  :config
+  (pdf-loader-install))   ; loads pdf-tools lazily, only when a PDF is opened
 #+end_src
 * Org-mode
 Here are org-mode related settings
@@ -693,6 +728,14 @@ communicate with claude.
 (use-package agent-shell
   :ensure t
   :pin melpa)
+#+end_src
+
+For linux integration without Node.js:
+
+#+begin_src emacs-lisp
+(let ((dir (expand-file-name "~/.local/bin")))
+  (add-to-list 'exec-path dir)
+  (setenv "PATH" (concat dir ":" (getenv "PATH"))))
 #+end_src
 * COMMENT Deprecated Settings/packages
 These are settings that were used once, because they had a use-case
