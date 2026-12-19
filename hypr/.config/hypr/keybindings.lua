@@ -17,11 +17,12 @@ hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(variables.programs.browser))
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(variables.programs.private))
 
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + L", hl.dsp.window.pseudo())
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + P", hl.dsp.window.pin())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
 
-hl.bind(mainMod .. "+ O", function()
+hl.bind(mainMod .. " + O", function()
     local mon = hl.get_active_monitor()
     if not mon then return end
 
